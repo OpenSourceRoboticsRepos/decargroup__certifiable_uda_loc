@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/demo.py, docker/open_sdp.py, docker/osrr_open_sdp.pth
 base_image: python:3.9-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: bundled (example_result pkl) + downloaded aer1513 Lost-in-the-Woods submodule (13 MB) + synthetic
 demo: upstream unit tests, re-solve of the bundled Fig. 1 Lost-in-the-Woods case vs the bundled MOSEK result, and a 12-instance simulated Monte Carlo (3 poses, 2 landmarks, 2x2 noise grid); MOSEK replaced by CVXPY+Clarabel
 run_command: docker build --progress=plain -t osrr/decargroup__certifiable_uda_loc:demo . && docker run --rm --name osrr_cert_uda osrr/decargroup__certifiable_uda_loc:demo
 result: success
-result_detail: 0_tests.py all passed; LIW Fig.1 case with Clarabel: correct data association (0 wrong, MM-DR-init 2 wrong), log10 eig ratio 3.81 vs MOSEK 2.37, SDP estimate within 2.0e-3 m / 3.4e-4 rot of the MOSEK one; sim: 10/12 tight (3/3 at low noise), all tight cases reach MM-GT-init cost and DA, pos err <= 6.6e-4 m; RESULT: PASS
+result_detail: "0_tests.py all passed; LIW Fig.1 case with Clarabel: correct data association (0 wrong, MM-DR-init 2 wrong), log10 eig ratio 3.81 vs MOSEK 2.37, SDP estimate within 2.0e-3 m / 3.4e-4 rot of the MOSEK one; sim: 10/12 tight (3/3 at low noise), all tight cases reach MM-GT-init cost and DA, pos err <= 6.6e-4 m; RESULT: PASS"
 fixes: MOSEK -> CVXPY+Clarabel via site-packages .pth import hook (no license); Python 3.8 -> 3.9 (certifiable-tools uses list[...] hints); chompack 2.3.3 -> 2.3.4; submodules cloned over HTTPS (constraint_learning SSH URL); certifiable-tools pin 434d7cf -> 2eec9d1 (missing info["dual_cost"]); navlie pin effb2fe -> 3a82c3b (missing plot_poses kwargs_line); hard-coded project_root_dir rewritten in image; example_result pickle module alias certifiable_mixtures -> certifiable_uda_loc
 image_size: 1.78 GB
 build_minutes: 4
 work_minutes: 75
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
