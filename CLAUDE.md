@@ -49,3 +49,10 @@ docker run --rm --name osrr_cert_uda osrr/decargroup__certifiable_uda_loc:demo
 Gotcha: `example_result/*.pkl` was pickled under the old package name `certifiable_mixtures`; demo.py aliases it.
 Gotcha: importing `certifiable_uda_loc.utias_framework` first in a fresh interpreter triggers a circular
 import; import `certifiable_uda_loc.analysis_machinery` (or run_monte_carlo) first, as the scripts do.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/decargroup__certifiable_uda_loc:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/decargroup__certifiable_uda_loc:demo osrr/decargroup__certifiable_uda_loc:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
