@@ -83,7 +83,8 @@ How this compares with the paper: the paper reports that the relaxation is tight
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/RAL/2025/repos/decargroup__certifiable_uda_loc
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/decargroup__certifiable_uda_loc.git
+cd decargroup__certifiable_uda_loc
 docker build --progress=plain -t osrr/decargroup__certifiable_uda_loc:demo .
 docker run --rm --name osrr_cert_uda osrr/decargroup__certifiable_uda_loc:demo
 # options: -e DEMO_TRIALS=10  -e DEMO_PARTS=liw|sim  -e DEMO_SOLVER=scs  -e SKIP_TESTS=1  -e DEMO_VERBOSE=1
